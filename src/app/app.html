@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="row">
+    <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2">
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        <div [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+          <div formGroupName="userData">
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input type="text" id="username" formControlName="username" class="form-control" />
+              <span
+                *ngIf="
+                  !signupForm.get('userData.username')?.valid &&
+                  signupForm.get('userData.username')?.touched
+                "
+                class="help-block"
+              >
+              <span *ngIf="signupForm.get('userData.username')?.hasError('nameIsForbidden')">
+                This username is not allowed!
+              </span>
+               <span *ngIf="signupForm.get('userData.username')?.hasError('required')">
+                This username is required!
+              </span>
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">email</label>
+              <input type="text" id="email" formControlName="email" class="form-control" />
+              <span
+                *ngIf="
+                  !signupForm.get('userData.email')?.valid &&
+                  signupForm.get('userData.email')?.touched
+                "
+                class="help-block"
+              >
+                Email is required!</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="radio" *ngFor="let gender of genders">
+          <label>
+            <input type="radio" formControlName="gender" [value]="gender" />{{ gender }}
+          </label>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit</button>
+      </form>
+    </div>
+    <hr>
+    @if (submitted) {<div class="row" >
+    <div class="col-xs-12">
+      <h3>Your Data</h3>
+      <p>Mail: {{ users.username }}</p>
+      <p>Password: {{ users.email}}</p>
+      <p>Gender: {{ users.gender}}</p>
+    </div>
+  </div>}
+  
+  </div>
+</div>
